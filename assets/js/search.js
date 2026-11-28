@@ -176,3 +176,19 @@
   });
   if (added && location.hash) window.dispatchEvent(new Event('hashchange'));
 })();
+
+/* ===== Display typo fix: "Bad You" -> "Bad Youth" ===== */
+(function () {
+  var RX = /\b(BAD YOU|Bad You)(?![A-Za-z])/g;
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, NOSCRIPT: 1 };
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], n;
+  while ((n = w.nextNode())) {
+    if (n.parentNode && SKIP[n.parentNode.nodeName]) continue;
+    RX.lastIndex = 0;
+    if (RX.test(n.nodeValue)) nodes.push(n);
+  }
+  nodes.forEach(function (t) {
+    t.nodeValue = t.nodeValue.replace(RX, function (m) { return m === 'BAD YOU' ? 'BAD YOUTH' : 'Bad Youth'; });
+  });
+})();
