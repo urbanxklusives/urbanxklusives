@@ -50,3 +50,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://urbanxklusives.com/sitemap.xml
+Sitemap: https://urbanxklusives.com/sitemap-new-posts.xml
