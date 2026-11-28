@@ -136,3 +136,43 @@
       render();
     });
 })();
+
+/* ===== UXK maintenance patch (Nov 27, 2026) =====
+   1) forces the header logo into a true circle (CSS only, no image change)
+   2) adds the new Culture posts to the homepage feed if they are not already there */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.mast img.logo{aspect-ratio:1/1;width:auto;object-fit:cover;border-radius:50%;}';
+  document.head.appendChild(st);
+
+  if (location.pathname !== '/' && !/\/index\.html$/.test(location.pathname)) return;
+  var first = document.querySelector('.brand-post');
+  if (!first || !first.parentNode) return;
+
+  var CARDS = [
+    { id: 'post-xklusive-strength', yt: 'GZ14YT1uJM0',
+      title: 'XKLUSIVE \u2014 "STRENGTH" \u2014 WORLD PREMIERE', date: 'NOVEMBER 27, 2026',
+      text: 'UrbanXklusives presents the world premiere of "Strength" by Xklusive (Broomy), the UXK Headliner. Press play, share it, and tell us your favorite moment.' },
+    { id: 'post-kabaka-pyramid-believe', yt: 'MGVu6kZ_jEY',
+      title: 'KABAKA PYRAMID \u2014 "BELIEVE"', date: 'NOVEMBER 27, 2026',
+      text: 'A motivational dancehall record about confidence, resilience and self-belief, from the Immaculate Mixtape with Federation Sound. Watch the official video.' }
+  ];
+  var added = false;
+  CARDS.forEach(function (c) {
+    if (document.getElementById(c.id)) return;
+    var art = document.createElement('article');
+    art.className = 'brand-post';
+    art.id = c.id;
+    art.setAttribute('data-cat', 'culture');
+    art.innerHTML = '<a href="/posts/' + c.id + '/"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/' + c.yt + '/hqdefault.jpg" alt=""></a>' +
+      '<div><span class="lb-tag">CULTURE</span><h3></h3><p class="post-date"></p><p class="uxk-culture-text"></p>' +
+      '<p><a href="/posts/' + c.id + '/">WATCH THE VIDEO &rarr;</a></p></div>';
+    art.querySelector('h3').textContent = c.title;
+    art.querySelector('img').alt = c.title;
+    art.querySelector('.post-date').textContent = c.date;
+    art.querySelector('.uxk-culture-text').textContent = c.text;
+    first.parentNode.insertBefore(art, first);
+    added = true;
+  });
+  if (added && location.hash) window.dispatchEvent(new Event('hashchange'));
+})();
