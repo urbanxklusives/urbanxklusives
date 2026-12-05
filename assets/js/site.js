@@ -345,6 +345,10 @@ if('serviceWorker' in navigator){
   });
   function route(){
     var id = (location.hash || '').slice(1);
+    var box = id ? document.getElementById(id) : null;
+    if(box && box.classList && box.classList.contains('uxk-box')){
+      location.replace('/posts/' + id + '/'); return;
+    }
     if(id && isPost(id)){ openPost(id); } else { closeReader(); }
   }
   window.addEventListener('hashchange', route);
@@ -372,7 +376,7 @@ if('serviceWorker' in navigator){
   var box=document.querySelector('.search.search-bottom');
   if(!box) return;
   var input=box.querySelector('input'), btn=box.querySelector('button');
-  var posts=Array.prototype.slice.call(document.querySelectorAll('.brand-post'));
+  var posts=Array.prototype.slice.call(document.querySelectorAll('.brand-post, .uxk-box'));
   var notice=document.createElement('div');
   notice.id='searchNotice';
   notice.style.cssText='display:none;text-align:center;padding:10px 8px;font-family:Anton,Arial,sans-serif;letter-spacing:1px;color:#d4af37;background:#0a0a0a;border-top:1px solid #d4af37;border-bottom:1px solid #d4af37;';

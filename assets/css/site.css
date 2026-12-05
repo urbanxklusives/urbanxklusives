@@ -910,3 +910,32 @@ a.soc:focus-visible{outline:2px solid #f5d76e;outline-offset:2px}
 
 /* PJ shout-grid facades: .post-video inside a grid cell needs no bottom margin (caption sits 6px below) */
 .shout-grid .post-video{margin:0}
+
+/* ===== UXK box grid + load more (staged 2026-12-04) =====
+   Black/red/gold, same palette as .brand-post. 12 boxes per page group:
+   3 across on desktop (4 rows), 2 on tablet, 1 on phones. */
+.uxk-box-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 8px;align-items:stretch}
+.uxk-box{display:flex;flex-direction:column;background:#0e0e0e;border:3px solid #d4af37;outline:1px solid rgba(212,175,55,.35);outline-offset:-8px;box-shadow:0 0 18px rgba(212,175,55,.12);min-width:0;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.uxk-box:hover{box-shadow:0 0 26px rgba(212,175,55,.30);transform:translateY(-2px)}
+.uxk-box-img{display:block;line-height:0}
+.uxk-box-img img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:2px solid #8a6d1f;background:#000}
+.uxk-box-body{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px;min-width:0}
+.uxk-box-meta{margin:0 0 8px}
+.uxk-box-title{font-family:'Anton',Impact,sans-serif;letter-spacing:1.5px;color:#fff;font-size:19px;line-height:1.3;margin:4px 0 8px;overflow-wrap:break-word}
+.uxk-box-title a{color:#fff;text-decoration:none}
+.uxk-box-title a:hover{color:#f5d76e;text-decoration:underline;text-decoration-color:#e01b1b;text-underline-offset:3px}
+.uxk-box .post-date{color:#c9b896;font-size:12px;letter-spacing:1.5px;margin:0 0 10px}
+.uxk-box-excerpt{color:#bbb;font-size:14px;line-height:1.6;margin:0 0 14px;overflow-wrap:break-word}
+.uxk-box-read{margin-top:auto;align-self:flex-start;background:#e01b1b;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:700;letter-spacing:2px;font-size:13px;padding:11px 18px;text-decoration:none}
+.uxk-box-read:hover{background:#f5d76e;color:#111;text-decoration:none}
+.uxk-box-read:active{box-shadow:inset 0 0 0 999px rgba(224,27,27,.38)}
+.uxk-box-ad{grid-column:1/-1;min-height:90px}
+.uxk-loadmore{margin:26px auto 6px;max-width:860px;text-align:center}
+.uxk-loadmore-btn{display:inline-block;background:#e01b1b;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:700;letter-spacing:3px;font-size:16px;padding:16px 34px;text-decoration:none;border:2px solid #e01b1b}
+.uxk-loadmore-btn:hover{background:#f5d76e;border-color:#f5d76e;color:#111;text-decoration:none}
+.uxk-loadmore-btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.uxk-loadmore-back{display:inline-block;margin-right:12px;padding:14px 20px;border:1px solid #D4AF37;border-radius:6px;background:#0a0a0a;color:#f5d76e;font-weight:700;text-decoration:none}
+.uxk-loadmore-back:hover{background:#1a1a1a;color:#fff;text-decoration:none}
+.uxk-loadmore-status{margin:12px 0 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c9b896}
+@media (max-width:900px){.uxk-box-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.uxk-box-grid{grid-template-columns:1fr}.uxk-box-title{font-size:20px}.uxk-loadmore-btn{display:block}.uxk-loadmore-back{display:block;margin:0 0 10px}}
