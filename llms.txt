@@ -7,6 +7,7 @@
 - Main site: https://urbanxklusives.com/
 - Posts are paginated, 12 per page: page 1 is the homepage, pages 2-16 at https://urbanxklusives.com/page-2.html through https://urbanxklusives.com/page-16.html. Every post also has a share page at https://urbanxklusives.com/posts/<slug>/.
 - Submit music: https://urbanxklusives.com/#submit
+- Submissions hub ($50 live song reviews): https://urbanxklusives.com/submissions.html
 - Contact: urbanxklusives@gmail.com
 - YouTube: https://youtube.com/@urbanxklusives
 - Instagram: https://instagram.com/urbanxklusives and https://instagram.com/therealtravmane
