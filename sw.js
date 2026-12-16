@@ -1,5 +1,5 @@
 /* UXK service worker — offline shell for the installable app */
-var CACHE = 'uxk-v4';
+var CACHE = 'uxk-v5-20261216';
 var CORE = [
   '/',
   '/index.html',
@@ -29,7 +29,7 @@ function isPageRequest(req){
 }
 self.addEventListener('fetch', function(e){
   if(e.request.method !== 'GET') return;
-  if(isPageRequest(e.request)){
+  if(true){ // network-first everything 20261216
     // network-first for pages: visitors always see the latest site
     e.respondWith(
       fetch(e.request).then(function(res){
