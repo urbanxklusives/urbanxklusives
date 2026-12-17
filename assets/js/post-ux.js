@@ -11,11 +11,11 @@ const UXK_POSTS=[{"slug": "post-jordan-english-hard-bajan-spotlight", "title": "
  var main=document.querySelector('main')||document.body;
  var sec=document.createElement('section');sec.className='uxk-next';sec.setAttribute('aria-label','More posts');
  var sugg=UXK_POSTS.filter(function(p,j){return j!==i&&j!==i+1}).slice(0,3);
- sec.innerHTML='<h2>Keep scrolling — more UrbanXklusives</h2><div class="uxk-grid">'
+ sec.innerHTML='<h2>Next Post</h2><div class="uxk-grid">'
   +(next?'<a class="uxk-card uxk-nextbig" href="/posts/'+next.slug+'/"><small>Next post ↓</small><strong>'+next.title+'</strong></a>':'')
   +(prev?'<a class="uxk-card" href="/posts/'+prev.slug+'/"><small>← Newer post</small><strong>'+prev.title+'</strong></a>':'')
-  +'<a class="uxk-card" href="/"><small>Past posts</small><strong>View all latest & past posts</strong></a></div>'
-  +'<h2>More suggestions</h2><div class="uxk-grid">'+sugg.map(function(p){return '<a class="uxk-card" href="/posts/'+p.slug+'/"><small>Suggested</small><strong>'+p.title+'</strong></a>'}).join('')+'</div>';
+  +'<a class="uxk-card" href="/"><small>Latest Posts</small><strong>View all posts</strong></a></div>'
+  +'<h2>More Posts</h2><div class="uxk-grid">'+sugg.map(function(p){return '<a class="uxk-card" href="/posts/'+p.slug+'/"><small>More Posts</small><strong>'+p.title+'</strong></a>'}).join('')+'</div>';
  main.appendChild(sec);
  var top=document.createElement('button');top.id='uxk-top';top.textContent='↑ Top';top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(top);
  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});

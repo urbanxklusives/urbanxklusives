@@ -1,0 +1,15 @@
+/* UrbanXklusives homepage feed — bigger post boxes, plain labels. Trav Dec 16 2026. Original layout. */
+#uxk-box-grid{grid-template-columns:1fr!important;gap:34px!important;max-width:980px;margin:30px auto 10px!important;padding:0 clamp(10px,3vw,24px)}
+#uxk-box-grid .uxk-box{border-width:3px;border-radius:16px}
+#uxk-box-grid .uxk-box-img{display:block;aspect-ratio:16/9;overflow:hidden;background:#000}
+#uxk-box-grid .uxk-box-img img{width:100%;height:100%;object-fit:cover;display:block}
+#uxk-box-grid .uxk-box-body{padding:clamp(18px,3.5vw,34px)}
+#uxk-box-grid .uxk-box-meta{font-size:15px;letter-spacing:.08em;margin:0 0 10px}
+#uxk-box-grid .uxk-box-title{font-size:clamp(28px,4.6vw,44px)!important;line-height:1.18!important;letter-spacing:.5px;margin:0 0 12px}
+#uxk-box-grid .post-date{font-size:16px;font-weight:700;letter-spacing:.06em;margin:0 0 12px}
+#uxk-box-grid .uxk-box-excerpt{font-size:clamp(18px,2.2vw,21px);line-height:1.65;margin:0 0 18px}
+#uxk-box-grid .uxk-box-more,#uxk-box-grid .uxk-box-read{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;font-size:18px;font-weight:800}
+.sec-head{max-width:980px;margin-inline:auto;padding-inline:clamp(10px,3vw,24px)}
+.sec-head h2{font-size:clamp(34px,5vw,52px)}
+@media(min-width:1600px){#uxk-box-grid,.sec-head{max-width:1180px}#uxk-box-grid .uxk-box-title{font-size:52px!important}#uxk-box-grid .uxk-box-excerpt{font-size:24px}}
+@media(max-width:640px){#uxk-box-grid{gap:24px!important}#uxk-box-grid .uxk-box-title{font-size:29px!important}}
