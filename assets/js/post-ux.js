@@ -2,18 +2,9 @@ const UXK_POSTS=[{"slug": "post-dyltwosix-krazy-audio-toronto", "title": "DYLTWO
 (function(){
  var slug=location.pathname.split('/').filter(Boolean).pop();
  var i=UXK_POSTS.findIndex(function(p){return p.slug===slug});
- // Lightbox (hero + thumbnails)
- var lb=document.createElement('div');lb.id='uxk-lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Image zoom');
- lb.innerHTML='<button id="uxk-lb-close" aria-label="Close">×</button><img alt=""><figcaption></figcaption><a id="uxk-lb-open" href="#" style="display:none">READ THE POST →</a>';
- document.body.appendChild(lb);
- var lbImg=lb.querySelector('img'),lbCap=lb.querySelector('figcaption'),lbOpen=lb.querySelector('#uxk-lb-open');
- function openLB(src,cap,href){lbImg.src=src;lbImg.alt=cap||'';lbCap.textContent=cap||'';if(href){lbOpen.href=href;lbOpen.style.display='inline-block'}else{lbOpen.style.display='none'}lb.classList.remove('zoomed');lb.classList.add('open');document.body.style.overflow='hidden'}
- function closeLB(){lb.classList.remove('open','zoomed');document.body.style.overflow=''}
- lb.querySelector('#uxk-lb-close').onclick=closeLB;
- lbImg.onclick=function(e){e.stopPropagation();lb.classList.toggle('zoomed')};
- lb.onclick=function(e){if(e.target===lb)closeLB()};
- addEventListener('keydown',function(e){if(e.key==='Escape')closeLB()});
- document.querySelectorAll('img.hero').forEach(function(im){im.title='Tap to zoom';im.addEventListener('click',function(){openLB(im.src,im.alt,null)})});
+ // No zoom/lightbox (Trav Dec 18)
+ document.querySelectorAll('img.hero').forEach(function(im){im.removeAttribute('onclick');im.removeAttribute('title');im.classList.remove('zoom')});
+ document.querySelectorAll('main small, main p').forEach(function(p){if(/tap image to zoom/i.test(p.textContent))p.textContent=p.textContent.replace(/ Tap image to zoom.?/i,'')});
  if(i<0)return;
  var next=UXK_POSTS[i+1], prev=UXK_POSTS[i-1];
  var bar=document.createElement('div');bar.id='uxk-progress';document.body.appendChild(bar);
@@ -22,7 +13,7 @@ const UXK_POSTS=[{"slug": "post-dyltwosix-krazy-audio-toronto", "title": "DYLTWO
  var header=document.querySelector('header'); if(header&&header.nextSibling)header.parentNode.insertBefore(nav,header.nextSibling); else document.body.prepend(nav);
  function card(p,label,big){
    return '<div class="uxk-card'+(big?' uxk-nextbig':'')+'">'
-   +'<button type="button" class="uxk-thumb" data-src="'+p.img+'" data-cap="'+p.title.replace(/"/g,'&quot;')+'" data-href="/posts/'+p.slug+'/" aria-label="Zoom image: '+p.title.replace(/"/g,'&quot;')+'"><img loading="lazy" src="'+p.img+'" alt="'+p.title.replace(/"/g,'&quot;')+'"></button>'
+   +'<a class="uxk-thumb" href="/posts/'+p.slug+'/" aria-label="'+p.title.replace(/"/g,'&quot;')+'"><img loading="lazy" src="'+p.img+'" alt="'+p.title.replace(/"/g,'&quot;')+'"></a>'
    +'<span class="uxk-card-body"><small>'+label+'</small><strong><a href="/posts/'+p.slug+'/">'+p.title+'</a></strong></span></div>';
  }
 
@@ -37,8 +28,7 @@ const UXK_POSTS=[{"slug": "post-dyltwosix-krazy-audio-toronto", "title": "DYLTWO
   +'<div class="uxk-card"><span class="uxk-card-body"><small>Latest Posts</small><strong><a href="/">View all posts</a></strong></span></div></div>'
   +'<h2>More Posts</h2><div class="uxk-grid">'+sugg.map(function(p){return card(p,'More Posts',false)}).join('')+'</div>';
  main.appendChild(sec);
- sec.querySelectorAll('.uxk-thumb').forEach(function(b){b.addEventListener('click',function(){openLB(b.dataset.src,b.dataset.cap,b.dataset.href)})});
  var top=document.createElement('button');top.id='uxk-top';top.textContent='↑ Top';top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(top);
  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
- addEventListener('keydown',function(e){if(lb.classList.contains('open'))return;if(e.key==='ArrowRight'&&next)location.href='/posts/'+next.slug+'/';if(e.key==='ArrowLeft'&&prev)location.href='/posts/'+prev.slug+'/';});
+ addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&next)location.href='/posts/'+next.slug+'/';if(e.key==='ArrowLeft'&&prev)location.href='/posts/'+prev.slug+'/';});
 })();

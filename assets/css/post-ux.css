@@ -33,19 +33,20 @@ html{scrollbar-color:#c8102e #111;scrollbar-width:auto}
 @media(min-width:1600px){body{font-size:24px!important}.wrap,main.wrap{max-width:1020px!important}#uxk-mininav{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Thumbnail previews + click-to-zoom lightbox — Trav Dec 17 2026 */
-img.hero{cursor:zoom-in}
+/* No click-zoom, large clear hero + titles — Trav Dec 18 2026 */
+img.hero{cursor:default!important;transform:none!important;width:100%;max-height:none;aspect-ratio:auto;object-fit:contain;background:#000}
+.hero.zoom{transform:none!important;cursor:default!important}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)!important}
 .uxk-card{padding:0!important;overflow:hidden}
-.uxk-thumb{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in;position:relative}
+.uxk-thumb{display:block;width:100%;background:#000}
 .uxk-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.uxk-thumb::after{content:"🔍 Tap to zoom";position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.82);color:#f2c14e;font-size:13px;font-weight:800;padding:6px 10px;border:1px solid #f2c14e;border-radius:999px}
 .uxk-card-body{display:block;padding:16px 18px 18px}
-.uxk-card-body a{color:#f5f0e6;text-decoration:none}
-.uxk-card-body a:hover{color:#ffe08a}
-#uxk-lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:18px}
-#uxk-lightbox.open{display:flex}
-#uxk-lightbox img{max-width:96vw;max-height:82vh;object-fit:contain;border:3px solid #f2c14e;border-radius:12px;cursor:zoom-in;transition:transform .25s}
-#uxk-lightbox.zoomed img{transform:scale(1.8);cursor:zoom-out}
-#uxk-lightbox figcaption{color:#fff;font-weight:700;text-align:center;margin-top:14px;max-width:900px}
-#uxk-lb-close{position:absolute;top:14px;right:14px;background:#c8102e;color:#fff;border:2px solid #f2c14e;border-radius:999px;width:52px;height:52px;font-size:26px;font-weight:900;cursor:pointer}
-#uxk-lb-open{margin-top:12px;background:#c8102e;color:#fff!important;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:800;border:2px solid #f2c14e}
+.uxk-card-body strong{font-size:1.3em!important;line-height:1.3}
+#uxk-lightbox{display:none!important}
+
+/* catalog-images (Trav Dec 18) */
+/* Catalog images proper/large/clear — Trav Dec 18 2026. Apply to durag/HAIR/OEM catalog+shop.
+   No crop-distortion: full product visible, big titles. Placeholder SVG cards flagged, not hidden. */
+.card img,.product img,.catalogue img,.grid img{width:100%;aspect-ratio:1/1;object-fit:contain!important;background:#111;display:block}
+.card h3,.product h3,.catalogue h3{font-size:clamp(20px,2.4vw,26px)!important;line-height:1.3}
+img[src$=".svg"]{outline:2px dashed #c8102e;outline-offset:-2px} /* placeholder = needs real matched photo */

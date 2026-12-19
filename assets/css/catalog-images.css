@@ -1,0 +1,5 @@
+/* Catalog images proper/large/clear — Trav Dec 18 2026. Apply to durag/HAIR/OEM catalog+shop.
+   No crop-distortion: full product visible, big titles. Placeholder SVG cards flagged, not hidden. */
+.card img,.product img,.catalogue img,.grid img{width:100%;aspect-ratio:1/1;object-fit:contain!important;background:#111;display:block}
+.card h3,.product h3,.catalogue h3{font-size:clamp(20px,2.4vw,26px)!important;line-height:1.3}
+img[src$=".svg"]{outline:2px dashed #c8102e;outline-offset:-2px} /* placeholder = needs real matched photo */
